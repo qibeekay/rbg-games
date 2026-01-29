@@ -1,1 +1,405 @@
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
 @import "tailwindcss";
+
+@theme {
+  /* tactical screen colors */
+  --color-tactical-bg: #0f172a;
+  --color-tactical-panel: rgba(30, 41, 59, 0.8);
+  --color-tactical-border: rgba(56, 189, 248, 0.3);
+  --color-tactical-primary: #38bdf8; /* Sky blue */
+  --color-tactical-accent: #0ea5e9;
+  --color-tactical-danger: #ef4444;
+  --color-tactical-text: #e2e8f0;
+  --color-tactical-text-dim: #94a3b8;
+
+  /* terminal screen colors */
+  --color-terminal-color: #ffb000;
+  --color-terminal-bg: #0a0a0a;
+  --color-terminal-glow: #ffb00080;
+
+  /* font */
+  --font-courier: "Courier Prime", monospace;
+  --font-playfair: "Playfair Display", serif;
+  --font-tactical: "Chakra Petch", sans-serif;
+  --font-tactical-mono: "Share Tech Mono", monospace;
+  --font-vt: "VT323", sans-serif;
+}
+
+@layer base {
+  /* HUD Container */
+  .hud-container {
+    background-color: var(--color-tactical-bg);
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2338bdf8' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: var(--color-tactical-text);
+    overflow: hidden;
+  }
+
+  /* HUD Grid Overlay */
+  .hud-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px) 0
+        0 / 40px 40px,
+      linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px) 0 0 / 40px
+        40px;
+    z-index: 0;
+  }
+
+  /* Panel Styles */
+  .tactical-panel {
+    background: var(--color-tactical-panel);
+    border: 1px solid var(--color-tactical-border);
+    backdrop-filter: blur(8px);
+    position: relative;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 20px),
+      calc(100% - 20px) 100%,
+      0 100%
+    );
+  }
+
+  .tactical-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-tactical-primary),
+      transparent
+    );
+    opacity: 0.5;
+  }
+
+  /* Corner Brackets */
+  .corner-bracket {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-tactical-primary);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .corner-tl {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .corner-tr {
+    top: 10px;
+    right: 10px;
+    border-left: none;
+    border-bottom: none;
+  }
+  .corner-bl {
+    bottom: 10px;
+    left: 10px;
+    border-right: none;
+    border-top: none;
+  }
+  .corner-br {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Buttons */
+  .tactical-btn {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--color-tactical-primary);
+    color: var(--color-tactical-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tactical-btn:hover {
+    background: var(--color-tactical-primary);
+    color: #000;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+  }
+
+  .tactical-btn:active {
+    transform: scale(0.98);
+  }
+
+  .tactical-btn-danger {
+    border-color: var(--color-tactical-danger);
+    color: var(--color-tactical-danger);
+    background: rgba(239, 68, 68, 0.1);
+  }
+
+  .tactical-btn-danger:hover {
+    background: var(--color-tactical-danger);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+  }
+
+  /* Glitch Effect for Reset */
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-active {
+    animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both
+      infinite;
+    color: var(--color-tactical-danger);
+  }
+
+  @keyframes glitch-anim {
+    0% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  /* Scan Line (Modern) */
+  .hud-scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 10px var(--color-tactical-primary);
+    animation: scan 3s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  @keyframes scan {
+    0% {
+      top: 0%;
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.5;
+    }
+    90% {
+      opacity: 0.5;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  /* FOR TERMINAL SCREENS AND HUDS */
+  /* The main CRT screen container */
+  .crt-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-terminal-bg);
+    overflow: hidden;
+    font-family: "VT323", monospace;
+    color: var(--color-terminal-color);
+    perspective: 1000px;
+  }
+
+  /* The curved screen effect */
+  .crt-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Text Glow */
+    text-shadow:
+      0 0 2px var(--color-terminal-glow),
+      0 0 8px var(--color-terminal-glow);
+
+    /* Scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-terminal-color) var(--color-terminal-bg);
+  }
+
+  .crt-screen::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .crt-screen::-webkit-scrollbar-track {
+    background: var(--color-terminal-bg);
+  }
+
+  .crt-screen::-webkit-scrollbar-thumb {
+    background-color: var(--color-terminal-color);
+    border: 2px solid var(--color-terminal-bg);
+  }
+
+  /* Scanlines Overlay */
+  .scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0.2)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 10;
+    animation: scrollScanlines 10s linear infinite;
+  }
+
+  /* Vignette / Screen Curvature Shadow */
+  .vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0) 60%,
+      rgba(0, 0, 0, 0.4) 90%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+    pointer-events: none;
+    z-index: 20;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Subtle Flicker Animation */
+  .flicker {
+    animation: flicker 0.15s infinite;
+    opacity: 0.97;
+  }
+
+  @keyframes flicker {
+    0% {
+      opacity: 0.97;
+    }
+    5% {
+      opacity: 0.95;
+    }
+    10% {
+      opacity: 0.9;
+    }
+    15% {
+      opacity: 0.95;
+    }
+    20% {
+      opacity: 0.99;
+    }
+    50% {
+      opacity: 0.95;
+    }
+    80% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0.97;
+    }
+  }
+
+  @keyframes scrollScanlines {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 0 100%;
+    }
+  }
+
+  /* Blinking Cursor */
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    background-color: var(--color-terminal-color);
+    vertical-align: bottom;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+    box-shadow: 0 0 5px var(--color-terminal-color);
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Typewriter specific styles */
+  .typing-text {
+    white-space: pre-wrap;
+    line-height: 1.5;
+  }
+
+  /* Interactive Elements */
+  .terminal-choice {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: block;
+    margin-top: 0.5rem;
+    padding: 2px 0;
+  }
+
+  .terminal-choice:hover {
+    background-color: rgba(255, 176, 0, 0.1);
+    text-shadow: 0 0 8px var(--color-terminal-color);
+  }
+
+  .terminal-choice:hover::before {
+    content: "> ";
+  }
+
+  .terminal-input-line {
+    display: flex;
+    align-items: center;
+    margin-top: 1rem;
+  }
+}
+
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.stamp-border {
+  border: 3px solid #dc2626;
+  mask-image: url("data:image/svg+xml,%3Csvg width='200' height='100' viewBox='0 0 200 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='white'/%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.3'/%3E%3C/svg%3E");
+}
